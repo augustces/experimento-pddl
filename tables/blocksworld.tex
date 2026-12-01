@@ -1,0 +1,54 @@
+\begin{table}[ht]
+\centering
+
+\label{tab:rastreabilidade-blocksworld}
+\small
+\begin{tabular}{|c|p{5.2cm}|p{5.2cm}|}
+\hline
+\textbf{ID} & \textbf{Regra da especificação} & \textbf{Elemento PDDL esperado} \\
+\hline
+R01 & Um bloco pode estar sobre a mesa. &
+Predicado \texttt{ontable(?x)}. \\
+\hline
+R02 & Um bloco pode estar sobre outro bloco. &
+Predicado \texttt{on(?x, ?y)}. \\
+\hline
+R03 & Um bloco está livre quando não há outro bloco sobre ele. &
+Predicado \texttt{clear(?x)}. \\
+\hline
+R04 & A garra pode estar vazia. &
+Predicado \texttt{handempty}. \\
+\hline
+R05 & A garra pode estar segurando um bloco. &
+Predicado \texttt{holding(?x)}. \\
+\hline
+R06 & Um bloco pode ser pego quando está sobre a mesa, livre e a garra está vazia. &
+Ação \texttt{pick-up(?x)}; pré-condições: \texttt{ontable(?x)}, \texttt{clear(?x)} e \texttt{handempty}. \\
+\hline
+R07 & Ao pegar um bloco, ele deixa de estar sobre a mesa e livre, e passa a ser segurado pela garra. &
+Ação \texttt{pick-up(?x)}; efeitos: $\neg$\texttt{ontable(?x)}, $\neg$\texttt{clear(?x)}, \texttt{holding(?x)} e $\neg$\texttt{handempty}. \\
+\hline
+R08 & Um bloco pode ser solto quando está sendo segurado pela garra. &
+Ação \texttt{put-down(?x)}; pré-condição: \texttt{holding(?x)}. \\
+\hline
+R09 & Ao soltar um bloco, ele passa a estar sobre a mesa e livre, e a garra fica vazia. &
+Ação \texttt{put-down(?x)}; efeitos: $\neg$\texttt{holding(?x)}, \texttt{ontable(?x)}, \texttt{clear(?x)} e \texttt{handempty}. \\
+\hline
+R10 & Um bloco pode ser empilhado sobre outro bloco livre, desde que sejam diferentes. &
+Ação \texttt{stack(?x, ?y)}; pré-condições: \texttt{holding(?x)}, \texttt{clear(?y)} e $x \neq y$. \\
+\hline
+R11 & Ao empilhar, o bloco passa a estar sobre o outro, fica livre e a garra fica vazia. &
+Ação \texttt{stack(?x, ?y)}; efeitos: $\neg$\texttt{holding(?x)}, \texttt{on(?x, ?y)}, \texttt{clear(?x)}, $\neg$\texttt{clear(?y)} e \texttt{handempty}. \\
+\hline
+R12 & Um bloco pode ser desempilhado quando está sobre outro bloco, está livre e a garra está vazia. &
+Ação \texttt{unstack(?x, ?y)}; pré-condições: \texttt{handempty}, \texttt{on(?x, ?y)} e \texttt{clear(?x)}. \\
+\hline
+R13 & Ao desempilhar, o bloco deixa de estar sobre o outro e passa a ser segurado pela garra. &
+Ação \texttt{unstack(?x, ?y)}; efeitos: $\neg$\texttt{on(?x, ?y)}, \texttt{holding(?x)}, $\neg$\texttt{handempty}, \texttt{clear(?y)} e $\neg$\texttt{clear(?x)}. \\
+\hline
+R14 & Cada bloco ocupa uma única posição e não pode estar sobre si mesmo. &
+Restrições sobre os predicados \texttt{on} e \texttt{ontable}, incluindo a condição $x \neq y$. \\
+\hline
+\end{tabular}
+\caption{Tabela de rastreabilidade da especificação do domínio Blocksworld.}
+\end{table}

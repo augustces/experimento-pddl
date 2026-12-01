@@ -1,0 +1,23 @@
+INFO     planner time limit: None
+INFO     planner memory limit: None
+
+INFO     Running translator.
+INFO     translator stdin: None
+INFO     translator time limit: None
+INFO     translator memory limit: None
+INFO     translator command line string: /usr/bin/python3 -m fast_downward.translate /home/augxu/experimento/results/freecell/gpt/domain_1.pddl /home/augxu/experimento/domains/freecell/instances/instance-3.pddl --sas-file output.sas
+Parsing...
+Parsing domain
+	->Parsing axiom/action entry #2
+	->Parsing action #2
+	->Parsing action 'move-b'
+	->Parsing effect
+	->Parsing effect
+'increase' expects two arguments
+Syntax: (increase (total-cost) ASSIGNMENT)
+Got: (increase (colspace) 1)
+translate exit code: 31
+
+Driver aborting after translate
+INFO     Planner time: 0.34s
+

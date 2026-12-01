@@ -1,0 +1,368 @@
+INFO     planner time limit: None
+INFO     planner memory limit: None
+
+INFO     Running translator.
+INFO     translator stdin: None
+INFO     translator time limit: None
+INFO     translator memory limit: None
+INFO     translator command line string: /usr/bin/python3 -m fast_downward.translate /home/augxu/experimento/results/freecell/gemini/domain_1.pddl /home/augxu/experimento/domains/freecell/instances/instance-43.pddl --sas-file output.sas
+Parsing...
+Parsing: [0.010s CPU, 0.012s wall-clock]
+Normalizing task... [0.000s CPU, 0.000s wall-clock]
+Instantiating...
+Generating Datalog program... [0.000s CPU, 0.001s wall-clock]
+Normalizing Datalog program...
+Normalizing Datalog program: [0.010s CPU, 0.008s wall-clock]
+Preparing model... [0.000s CPU, 0.005s wall-clock]
+Generated 125 rules.
+Computing model... [0.320s CPU, 0.320s wall-clock]
+20038 relevant atoms
+3916 auxiliary atoms
+23954 final queue length
+86350 total queue pushes
+Completing instantiation... [1.360s CPU, 1.363s wall-clock]
+Instantiating: [1.720s CPU, 1.713s wall-clock]
+Computing fact groups...
+Finding invariants...
+15 initial candidates
+Finding invariants: [0.010s CPU, 0.021s wall-clock]
+Checking invariant weight... [0.000s CPU, 0.002s wall-clock]
+Instantiating groups... [0.010s CPU, 0.009s wall-clock]
+Collecting mutex groups... [0.000s CPU, 0.001s wall-clock]
+Choosing groups...
+42 uncovered facts
+Choosing groups: [0.000s CPU, 0.002s wall-clock]
+Building translation key... [0.000s CPU, 0.001s wall-clock]
+Computing fact groups: [0.030s CPU, 0.038s wall-clock]
+Building STRIPS to SAS dictionary... [0.000s CPU, 0.001s wall-clock]
+Building dictionary for full mutex groups... [0.000s CPU, 0.001s wall-clock]
+Building mutex information...
+Building mutex information: [0.000s CPU, 0.001s wall-clock]
+Translating task...
+Processing axioms...
+Simplifying axioms... [0.000s CPU, 0.000s wall-clock]
+Translator axioms removed by simplifying: 0
+Processing axioms: [0.050s CPU, 0.043s wall-clock]
+Translating task: [1.350s CPU, 1.344s wall-clock]
+7959 effect conditions simplified
+0 implied preconditions added
+Detecting unreachable propositions...
+0 operators removed
+0 axioms removed
+6 propositions removed
+Detecting unreachable propositions: [0.450s CPU, 0.453s wall-clock]
+Reordering and filtering variables...
+86 of 86 variables necessary.
+88 of 162 mutex groups necessary.
+19310 of 19310 operators necessary.
+0 of 0 axiom rules necessary.
+Reordering and filtering variables: [0.170s CPU, 0.170s wall-clock]
+Translator variables: 86
+Translator derived variables: 0
+Translator facts: 374
+Translator goal facts: 4
+Translator mutex groups: 88
+Translator total mutex groups size: 432
+Translator operators: 19310
+Translator axioms: 0
+Translator task size: 158406
+Translator peak memory: 141100 KB
+Writing output... [0.170s CPU, 0.169s wall-clock]
+Done! [3.940s CPU, 3.946s wall-clock]
+translate exit code: 0
+
+INFO     Running search (release).
+INFO     search stdin: output.sas
+INFO     search time limit: None
+INFO     search memory limit: None
+INFO     search command line string: /home/augxu/experimento/fast-downward-26.6/builds/release/bin/downward --search 'let(hlm,eval_modify_costs(landmark_sum(lm_factory=lm_reasonable_orders_hps(lm_rhw()),pref=false),cost_type=one),let(hff,eval_modify_costs(ff(),cost_type=one),lazy_greedy([hff,hlm],preferred=[hff,hlm],cost_type=one,reopen_closed=false)))' --internal-plan-file /home/augxu/experimento/generated_plans/freecell/gemini/domain_1/instance-43.plan < output.sas
+[t=0.000271s, 11368 KB] Search code revision: unknown
+[t=0.000609s, 11368 KB] reading input...
+[t=0.170630s, 17404 KB] done reading input!
+[t=0.183899s, 22104 KB] Simplifying 72054 unary operators... done! [72054 unary operators]
+[t=0.352134s, 28632 KB] time to simplify: 0.168372s
+[t=0.354500s, 28632 KB] Initializing additive heuristic...
+[t=0.354745s, 28632 KB] Initializing FF heuristic...
+[t=0.355200s, 28632 KB] Initializing landmark sum heuristic...
+[t=0.355356s, 28632 KB] Generating landmark graph...
+[t=0.356705s, 28632 KB] Building a landmark graph with reasonable orders.
+[t=0.358258s, 28632 KB] Initializing Exploration...
+[t=0.369557s, 28632 KB] Generating landmarks using the RPG/SAS+ approach
+[t=1.181298s, 29160 KB] Landmarks generation time: 0.824586s
+[t=1.181586s, 29160 KB] Discovered 120 landmarks, of which 0 are disjunctive and 0 are conjunctive.
+[t=1.181654s, 29160 KB] There are 758 landmark orderings.
+[t=1.181704s, 29160 KB] approx. reasonable orders
+[t=1.197447s, 29160 KB] Landmarks generation time: 0.842167s
+[t=1.197690s, 29160 KB] Discovered 120 landmarks, of which 0 are disjunctive and 0 are conjunctive.
+[t=1.197766s, 29160 KB] There are 792 landmark orderings.
+[t=1.197811s, 29160 KB] Landmark graph generation time: 0.842486s
+[t=1.197845s, 29160 KB] Landmark graph contains 120 landmarks, of which 0 are disjunctive and 0 are conjunctive.
+[t=1.197872s, 29160 KB] Landmark graph contains 792 orderings.
+[t=1.199091s, 29160 KB] Building successor generator... done!
+[t=1.207545s, 29160 KB] peak memory difference for successor generator creation: 0 KB
+[t=1.207583s, 29160 KB] time for successor generation creation: 0.007968s
+[t=1.207898s, 29160 KB] Variables: 86
+[t=1.207973s, 29160 KB] FactPairs: 374
+[t=1.208006s, 29160 KB] Bytes per state: 24
+[t=1.208047s, 29160 KB] Conducting lazy best first search, (real) bound = 2147483647
+[t=1.210615s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 72
+[t=1.210849s, 29160 KB] New best heuristic value for ff: 73
+[t=1.210920s, 29160 KB] g=0, 1 evaluated, 0 expanded
+[t=1.211010s, 29160 KB] Initial heuristic value for landmark_sum_heuristic: 72
+[t=1.211100s, 29160 KB] Initial heuristic value for ff: 73
+[t=1.213597s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 70
+[t=1.213768s, 29160 KB] New best heuristic value for ff: 71
+[t=1.213824s, 29160 KB] g=1, 2 evaluated, 1 expanded
+[t=1.216474s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 68
+[t=1.216743s, 29160 KB] New best heuristic value for ff: 69
+[t=1.216809s, 29160 KB] g=2, 3 evaluated, 2 expanded
+[t=1.219578s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 67
+[t=1.219761s, 29160 KB] New best heuristic value for ff: 67
+[t=1.219786s, 29160 KB] g=3, 5 evaluated, 4 expanded
+[t=1.220798s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 66
+[t=1.220908s, 29160 KB] New best heuristic value for ff: 66
+[t=1.220934s, 29160 KB] g=4, 6 evaluated, 5 expanded
+[t=1.223740s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 64
+[t=1.224080s, 29160 KB] New best heuristic value for ff: 64
+[t=1.224205s, 29160 KB] g=5, 7 evaluated, 6 expanded
+[t=1.229688s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 63
+[t=1.229956s, 29160 KB] New best heuristic value for ff: 63
+[t=1.229987s, 29160 KB] g=6, 9 evaluated, 8 expanded
+[t=1.237355s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 62
+[t=1.237688s, 29160 KB] New best heuristic value for ff: 61
+[t=1.237754s, 29160 KB] g=7, 12 evaluated, 11 expanded
+[t=1.266426s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 61
+[t=1.266659s, 29160 KB] g=9, 23 evaluated, 22 expanded
+[t=1.287245s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 60
+[t=1.287476s, 29160 KB] g=12, 36 evaluated, 35 expanded
+[t=1.296765s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 59
+[t=1.297179s, 29160 KB] g=14, 41 evaluated, 40 expanded
+[t=1.306194s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 58
+[t=1.306491s, 29160 KB] New best heuristic value for ff: 60
+[t=1.306595s, 29160 KB] g=15, 45 evaluated, 44 expanded
+[t=1.312772s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 56
+[t=1.313080s, 29160 KB] New best heuristic value for ff: 59
+[t=1.313212s, 29160 KB] g=16, 48 evaluated, 47 expanded
+[t=1.319254s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 55
+[t=1.319549s, 29160 KB] g=17, 51 evaluated, 50 expanded
+[t=1.333797s, 29160 KB] New best heuristic value for ff: 58
+[t=1.334130s, 29160 KB] g=19, 58 evaluated, 55 expanded
+[t=1.338216s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 54
+[t=1.338671s, 29160 KB] g=19, 60 evaluated, 57 expanded
+[t=1.348030s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 52
+[t=1.348413s, 29160 KB] New best heuristic value for ff: 57
+[t=1.348532s, 29160 KB] g=21, 64 evaluated, 60 expanded
+[t=1.351389s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 51
+[t=1.351776s, 29160 KB] g=22, 65 evaluated, 61 expanded
+[t=1.391268s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 49
+[t=1.391506s, 29160 KB] New best heuristic value for ff: 56
+[t=1.391602s, 29160 KB] g=25, 83 evaluated, 79 expanded
+[t=1.408453s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 48
+[t=1.408774s, 29160 KB] New best heuristic value for ff: 54
+[t=1.408884s, 29160 KB] g=31, 94 evaluated, 90 expanded
+[t=1.411581s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 46
+[t=1.411862s, 29160 KB] g=32, 95 evaluated, 91 expanded
+[t=1.414089s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 45
+[t=1.414316s, 29160 KB] g=33, 96 evaluated, 92 expanded
+[t=1.416375s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 44
+[t=1.416685s, 29160 KB] New best heuristic value for ff: 49
+[t=1.416801s, 29160 KB] g=34, 97 evaluated, 93 expanded
+[t=1.419324s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 42
+[t=1.419606s, 29160 KB] New best heuristic value for ff: 47
+[t=1.419743s, 29160 KB] g=35, 98 evaluated, 94 expanded
+[t=1.421710s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 41
+[t=1.421948s, 29160 KB] New best heuristic value for ff: 46
+[t=1.422048s, 29160 KB] g=36, 99 evaluated, 95 expanded
+[t=1.424167s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 40
+[t=1.424442s, 29160 KB] New best heuristic value for ff: 43
+[t=1.424570s, 29160 KB] g=37, 100 evaluated, 96 expanded
+[t=1.426720s, 29160 KB] New best heuristic value for ff: 42
+[t=1.426947s, 29160 KB] g=38, 101 evaluated, 97 expanded
+[t=1.428716s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 39
+[t=1.428926s, 29160 KB] New best heuristic value for ff: 41
+[t=1.428992s, 29160 KB] g=39, 102 evaluated, 98 expanded
+[t=1.430869s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 38
+[t=1.431180s, 29160 KB] g=40, 103 evaluated, 99 expanded
+[t=1.433824s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 37
+[t=1.434069s, 29160 KB] New best heuristic value for ff: 40
+[t=1.434164s, 29160 KB] g=41, 104 evaluated, 100 expanded
+[t=1.436114s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 35
+[t=1.436446s, 29160 KB] New best heuristic value for ff: 39
+[t=1.436534s, 29160 KB] g=42, 105 evaluated, 101 expanded
+[t=1.438589s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 34
+[t=1.438914s, 29160 KB] g=43, 106 evaluated, 102 expanded
+[t=1.440697s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 32
+[t=1.440999s, 29160 KB] New best heuristic value for ff: 36
+[t=1.441155s, 29160 KB] g=44, 107 evaluated, 103 expanded
+[t=1.442845s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 31
+[t=1.443357s, 29160 KB] New best heuristic value for ff: 35
+[t=1.443432s, 29160 KB] g=45, 108 evaluated, 104 expanded
+[t=1.444846s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 30
+[t=1.445029s, 29160 KB] New best heuristic value for ff: 33
+[t=1.445098s, 29160 KB] g=46, 109 evaluated, 105 expanded
+[t=1.447805s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 28
+[t=1.448052s, 29160 KB] New best heuristic value for ff: 32
+[t=1.448202s, 29160 KB] g=47, 111 evaluated, 107 expanded
+[t=1.450902s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 27
+[t=1.451237s, 29160 KB] New best heuristic value for ff: 31
+[t=1.451359s, 29160 KB] g=48, 112 evaluated, 108 expanded
+[t=1.455333s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 26
+[t=1.455598s, 29160 KB] New best heuristic value for ff: 29
+[t=1.455716s, 29160 KB] g=49, 114 evaluated, 110 expanded
+[t=1.457798s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 25
+[t=1.458131s, 29160 KB] New best heuristic value for ff: 28
+[t=1.458250s, 29160 KB] g=50, 115 evaluated, 111 expanded
+[t=1.459613s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 24
+[t=1.459809s, 29160 KB] New best heuristic value for ff: 26
+[t=1.459836s, 29160 KB] g=51, 116 evaluated, 112 expanded
+[t=1.460666s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 23
+[t=1.460785s, 29160 KB] New best heuristic value for ff: 24
+[t=1.460806s, 29160 KB] g=52, 117 evaluated, 113 expanded
+[t=1.462266s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 22
+[t=1.462513s, 29160 KB] g=53, 118 evaluated, 114 expanded
+[t=1.464695s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 21
+[t=1.465164s, 29160 KB] New best heuristic value for ff: 21
+[t=1.465294s, 29160 KB] g=54, 119 evaluated, 115 expanded
+[t=1.466955s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 20
+[t=1.467210s, 29160 KB] New best heuristic value for ff: 20
+[t=1.467294s, 29160 KB] g=55, 120 evaluated, 116 expanded
+[t=1.468818s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 19
+[t=1.469011s, 29160 KB] g=56, 121 evaluated, 117 expanded
+[t=1.470326s, 29160 KB] New best heuristic value for ff: 18
+[t=1.470591s, 29160 KB] g=57, 122 evaluated, 118 expanded
+[t=1.471970s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 18
+[t=1.472233s, 29160 KB] g=58, 123 evaluated, 119 expanded
+[t=1.473714s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 17
+[t=1.473986s, 29160 KB] New best heuristic value for ff: 17
+[t=1.474085s, 29160 KB] g=59, 124 evaluated, 120 expanded
+[t=1.475278s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 15
+[t=1.475436s, 29160 KB] New best heuristic value for ff: 15
+[t=1.475495s, 29160 KB] g=60, 125 evaluated, 121 expanded
+[t=1.476573s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 13
+[t=1.476782s, 29160 KB] New best heuristic value for ff: 13
+[t=1.476857s, 29160 KB] g=61, 126 evaluated, 122 expanded
+[t=1.478131s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 12
+[t=1.478357s, 29160 KB] New best heuristic value for ff: 12
+[t=1.478449s, 29160 KB] g=62, 127 evaluated, 123 expanded
+[t=1.479812s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 11
+[t=1.480172s, 29160 KB] New best heuristic value for ff: 11
+[t=1.480262s, 29160 KB] g=63, 128 evaluated, 124 expanded
+[t=1.481925s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 10
+[t=1.482113s, 29160 KB] New best heuristic value for ff: 10
+[t=1.482167s, 29160 KB] g=64, 129 evaluated, 125 expanded
+[t=1.482991s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 9
+[t=1.483143s, 29160 KB] New best heuristic value for ff: 9
+[t=1.483200s, 29160 KB] g=65, 130 evaluated, 126 expanded
+[t=1.484016s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 8
+[t=1.484175s, 29160 KB] New best heuristic value for ff: 8
+[t=1.484229s, 29160 KB] g=66, 131 evaluated, 127 expanded
+[t=1.485020s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 7
+[t=1.485269s, 29160 KB] New best heuristic value for ff: 7
+[t=1.485340s, 29160 KB] g=67, 132 evaluated, 128 expanded
+[t=1.486224s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 5
+[t=1.486481s, 29160 KB] New best heuristic value for ff: 5
+[t=1.486528s, 29160 KB] g=68, 133 evaluated, 129 expanded
+[t=1.487154s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 4
+[t=1.487338s, 29160 KB] New best heuristic value for ff: 4
+[t=1.487407s, 29160 KB] g=69, 134 evaluated, 130 expanded
+[t=1.488103s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 2
+[t=1.488292s, 29160 KB] New best heuristic value for ff: 2
+[t=1.488341s, 29160 KB] g=70, 135 evaluated, 131 expanded
+[t=1.488780s, 29160 KB] New best heuristic value for landmark_sum_heuristic: 1
+[t=1.488895s, 29160 KB] New best heuristic value for ff: 1
+[t=1.488947s, 29160 KB] g=71, 136 evaluated, 132 expanded
+[t=1.489437s, 29160 KB] Solution found!
+[t=1.489599s, 29160 KB] Actual search time: 0.281578s
+sendtohome ha n1 h9 h0 n0 h (1)
+sendtohome h2 n2 d6 ha n1 h (1)
+sendtofree h5 s3 n4 n3 (1)
+sendtofree s3 da n3 n2 (1)
+sendtohome da n1 d4 d0 n0 d (1)
+sendtofree s7 d3 n2 n1 (1)
+sendtofree d6 s8 n1 n0 (1)
+colfromfreecell s3 d4 n0 n1 (1)
+sendtofree c5 c4 n1 n0 (1)
+move s8 h8 h9 (1)
+move d3 c7 c4 (1)
+move c7 c9 h8 (1)
+colfromfreecell d6 c7 n0 n1 (1)
+sendtofree c9 h10 n1 n0 (1)
+move s5 h3 d6 (1)
+sendtohome h3 n3 s2 h2 n2 h (1)
+move s2 s10 d3 (1)
+colfromfreecell c9 h10 n0 n1 (1)
+sendtofree s8 h9 n1 n0 (1)
+move h9 ca s10 (1)
+sendtohome ca n1 h6 c0 n0 c (1)
+move c8 s9 h9 (1)
+colfromfreecell c5 h6 n0 n1 (1)
+sendtofree s4 c2 n1 n0 (1)
+sendtohome c2 n2 d10 ca n1 c (1)
+move s9 c6 d10 (1)
+colfromfreecell h5 c6 n0 n1 (1)
+sendtofree c9 h10 n1 n0 (1)
+move s9 d10 h10 (1)
+colfromfreecell s4 h5 n0 n1 (1)
+sendtofree d10 sa n1 n0 (1)
+sendtohome sa n1 d2 s0 n0 s (1)
+sendtohome-b d2 n2 da n1 d n0 n1 (1)
+sendtohome s2 n2 d3 sa n1 s (1)
+sendtohome d3 n3 c4 d2 n2 d (1)
+sendtohome s3 n3 d4 s2 n2 s (1)
+sendtohome-b d4 n4 d3 n3 d n1 n2 (1)
+sendtonewcol c8 h9 n2 n1 (1)
+sendtohome s4 n4 h5 s3 n3 s (1)
+sendtonewcol h5 c6 n1 n0 (1)
+move c4 c3 h5 (1)
+sendtohome c3 n3 d8 c2 n2 c (1)
+move d8 d5 s9 (1)
+sendtohome d5 n5 h7 d4 n4 d (1)
+move c6 h4 h7 (1)
+sendtohome c4 n4 h5 c3 n3 c (1)
+sendtohome c5 n5 h6 c4 n4 c (1)
+sendtohome c6 n6 h7 c5 n5 c (1)
+sendtohome s5 n5 d6 s4 n4 s (1)
+sendtohome d6 n6 c7 d5 n5 d (1)
+sendtohome c7 n7 h8 c6 n6 c (1)
+sendtohome-b c8 n8 c7 n7 c n0 n1 (1)
+homefromfreecell c9 n9 c8 n8 c n0 n1 (1)
+sendtofree h6 s6 n1 n0 (1)
+sendtohome-b s6 n6 s5 n5 s n1 n2 (1)
+homefromfreecell s7 n7 s6 n6 s n0 n1 (1)
+sendtofree d8 s9 n1 n0 (1)
+homefromfreecell s8 n8 s7 n7 s n0 n1 (1)
+sendtohome s9 n9 h10 s8 n8 s (1)
+sendtohome h4 n4 c10 h3 n3 h (1)
+sendtohome c10 n10 d7 c9 n9 c (1)
+sendtohome-b d7 n7 d6 n6 d n2 n3 (1)
+homefromfreecell d8 n8 d7 n7 d n1 n2 (1)
+sendtohome-b h5 n5 h4 n4 h n3 n4 (1)
+homefromfreecell h6 n6 h5 n5 h n2 n3 (1)
+sendtohome-b h7 n7 h6 n6 h n4 n5 (1)
+sendtohome-b h8 n8 h7 n7 h n5 n6 (1)
+sendtohome h9 n9 s10 h8 n8 h (1)
+sendtohome-b h10 n10 h9 n9 h n6 n7 (1)
+sendtohome s10 n10 d9 s9 n9 s (1)
+sendtohome-b d9 n9 d8 n8 d n7 n8 (1)
+homefromfreecell d10 n10 d9 n9 d n3 n4 (1)
+[t=1.489676s, 29160 KB] Plan length: 72 step(s).
+[t=1.489676s, 29160 KB] Plan cost: 72
+[t=1.489676s, 29160 KB] Expanded 133 state(s).
+[t=1.489676s, 29160 KB] Reopened 0 state(s).
+[t=1.489676s, 29160 KB] Evaluated 137 state(s).
+[t=1.489676s, 29160 KB] Evaluations: 271
+[t=1.489676s, 29160 KB] Generated 951 state(s).
+[t=1.489676s, 29160 KB] Dead ends: 3 state(s).
+[t=1.489676s, 29160 KB] Number of registered states: 137
+[t=1.489676s, 29160 KB] Int hash set load factor: 137/256 = 0.535156
+[t=1.489676s, 29160 KB] Int hash set resizes: 8
+[t=1.489676s, 29160 KB] Search time: 0.281630s
+[t=1.489676s, 29160 KB] Total time: 1.489676s
+Solution found.
+Peak memory: 29160 KB
+Remove intermediate file output.sas
+search exit code: 0
+
+INFO     Planner time: 6.08s
+
+b"Warning: name clash between type and predicate 'suit'.\nInterpreting as predicate in conditions.\n"
